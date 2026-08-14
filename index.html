@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#36b9d6"><title>Lucas Candy</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+<header class="topbar"><div class="brand"><img src="img/logo.png" alt="Logo"><div><b>Lucas Candy</b><span>Distribuidora</span></div></div><div class="top-actions"><button id="backBtn" class="icon-btn" title="Atrás">← <span>Atrás</span></button><button id="homeBtn" class="icon-btn" title="Inicio">⌂ <span>Inicio</span></button></div></header>
+<main id="app" class="app-shell">
+<section id="homeView" class="view active"><div class="hero"><div class="hero-main"><p class="eyebrow">PEDIDOS</p><h1>Registrar Pedido</h1><p>LUCAS CANDY</p></div><div class="hero-sales"><div><span>VENDIDO HOY</span><strong id="heroSalesTotal">L. 0.00</strong></div><div><span>PEDIDOS</span><strong id="heroSalesCount">0</strong></div><div><span>ÚLTIMO</span><strong id="heroSalesLast">—</strong></div></div></div><div class="home-grid"><button class="main-card primary" data-nav="new"><span class="card-icon">＋</span><strong>RUTA NUEVA</strong><small>Crear un nuevo pedido</small></button><button class="main-card" data-nav="history"><span class="card-icon">▤</span><strong>HISTORIAL DE RUTAS</strong><small>Consultar, editar y facturar</small></button><button class="main-card" data-nav="days"><span class="card-icon">▣</span><strong>HISTORIAL DE DÍAS</strong><small>Consultar cierres anteriores</small></button></div></section>
+<section id="newView" class="view"><div class="section-head"><div><p class="eyebrow">NUEVA RUTA</p><h2>Crear pedido</h2></div><button class="secondary" id="clearBtn">Limpiar</button></div><div class="panel"><label>Pulpería o mercadito<input id="customer" type="text" placeholder="NOMBRE" autocomplete="organization"></label><div class="products-head"><h3>Productos</h3><button class="secondary" id="addProductBtn">＋ Agregar producto</button></div><div id="productList"></div><div class="total-box"><span>Total</span><strong id="newTotal">L. 0.00</strong></div><button class="primary wide" id="finishBtn">FINALIZAR PEDIDO</button></div></section>
+<section id="historyView" class="view"><div class="section-head"><div><p class="eyebrow">HISTORIAL</p><h2>Historial de rutas</h2></div></div><div class="toolbar"><input id="searchInput" placeholder="Buscar pulpería o # de pedido"><select id="filterSelect"><option value="all">Todos</option><option value="today">Hoy</option><option value="yesterday">Ayer</option><option value="week">Esta semana</option><option value="month">Este mes</option></select></div><div id="historyList" class="list"></div></section>
+<section id="daysView" class="view"><div class="section-head"><div><p class="eyebrow">CIERRES</p><h2>Historial de días</h2></div></div><div id="daysList" class="list"></div></section>
+</main>
+<button id="salesFab" class="sales-fab" aria-label="Ver ventas de hoy">💰</button>
+<div id="salesPanel" class="floating-panel"><div class="floating-head"><div><b>VENTAS DE HOY</b><small id="salesDate"></small></div><button id="closeSales" class="close-btn">×</button></div><div class="sales-number" id="salesTotal">L. 0.00</div><div class="sales-stats"><span><b id="salesCount">0</b><small>Pedidos</small></span><span><b id="salesAverage">L. 0.00</b><small>Promedio</small></span><span><b id="salesLast">—</b><small>Último</small></span></div><button id="closeDayBtn" class="danger wide">CERRAR DÍA</button></div>
+<div id="modal" class="modal"><div class="modal-card"><button id="modalClose" class="modal-x">×</button><div id="modalContent"></div></div></div>
+<div id="toast" class="toast"></div>
+<script src="app.js"></script></body></html>
